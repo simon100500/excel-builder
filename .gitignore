@@ -1,0 +1,11 @@
+# Excel temp files
+~$*
+
+# Output builds
+build_*.xlsm
+
+# Source extraction dirs (if kept locally)
+*_src/meta/
+
+# Long path / backup
+Backup/
