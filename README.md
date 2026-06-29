@@ -24,24 +24,13 @@ cp -r excel-builder/tools ./
 
 ### Как Codex skill
 
-Репозиторий можно установить целиком как skill:
+Репозиторий можно установить целиком как skill через `skills` CLI:
 
-```powershell
-# вариант без копирования: junction на текущий репозиторий
-$SkillsRoot = if ($env:CODEX_HOME) {
-    Join-Path $env:CODEX_HOME "skills"
-} else {
-    Join-Path $HOME ".codex\skills"
-}
-
-New-Item -ItemType Directory -Force -Path $SkillsRoot | Out-Null
-New-Item -ItemType Junction `
-  -Path (Join-Path $SkillsRoot "excel-builder") `
-  -Target (Get-Location).Path
-
-# после этого вызывайте в Codex:
-# Use $excel-builder to export, import, or build Excel sources.
+```bash
+npx skills add https://github.com/simon100500/excel-builder --skill excel-builder -a codex -g
 ```
+
+После этого вызывайте в Codex: `Use $excel-builder to export, import, or build Excel sources.`
 
 Внутри skill есть единая команда:
 
