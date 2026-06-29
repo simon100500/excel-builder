@@ -30,19 +30,19 @@ project/
 
 ```powershell
 # 1. РАЗОБРАТЬ XLSM в исходники (однократно, в начале)
-powershell -NoProfile -ExecutionPolicy Bypass -File .\excel-builder\tools\export_excel_sources.ps1 -WorkbookPath .\myfile.xlsm
+powershell -NoProfile -ExecutionPolicy Bypass -File .\excel-builder\skills\excel-builder\tools\export_excel_sources.ps1 -WorkbookPath .\myfile.xlsm
 
 # 2. СОБРАТЬ XLSM из исходников (после правок)
-powershell -NoProfile -ExecutionPolicy Bypass -File .\excel-builder\tools\build.ps1 -SourcePath .\myfile.xlsm
+powershell -NoProfile -ExecutionPolicy Bypass -File .\excel-builder\skills\excel-builder\tools\build.ps1 -SourcePath .\myfile.xlsm
 
 # 3. ИМПОРТ только изменённых VBA-модулей (быстрая итерация)
-powershell -NoProfile -ExecutionPolicy Bypass -File .\excel-builder\tools\import_excel_sources.ps1 -WorkbookPath .\myfile.xlsm -VbaFiles .\myfile_src\vba\modModuleName.bas
+powershell -NoProfile -ExecutionPolicy Bypass -File .\excel-builder\skills\excel-builder\tools\import_excel_sources.ps1 -WorkbookPath .\myfile.xlsm -VbaFiles .\myfile_src\vba\modModuleName.bas
 
 # 4. ИМПОРТ только изменённых Power Query
-powershell -NoProfile -ExecutionPolicy Bypass -File .\excel-builder\tools\import_excel_sources.ps1 -WorkbookPath .\myfile.xlsm -QueryFiles .\myfile_src\power-query\QueryName.pq
+powershell -NoProfile -ExecutionPolicy Bypass -File .\excel-builder\skills\excel-builder\tools\import_excel_sources.ps1 -WorkbookPath .\myfile.xlsm -QueryFiles .\myfile_src\power-query\QueryName.pq
 
 # 5. ПРОВЕРКА скрытых процессов Excel
-powershell -NoProfile -ExecutionPolicy Bypass -File .\excel-builder\tools\check_excel_processes.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\excel-builder\skills\excel-builder\tools\check_excel_processes.ps1
 ```
 
 ## Workflow
@@ -57,14 +57,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\excel-builder\tools\check_
    ```powershell
    Copy-Item .\myfile.xlsm .\myfile_dev.xlsm
    # правим vba/modFoo.bas
-   ..\excel-builder\tools\import_excel_sources.ps1 -WorkbookPath .\myfile_dev.xlsm -VbaFiles .\myfile_src\vba\modFoo.bas
+   ..\excel-builder\skills\excel-builder\tools\import_excel_sources.ps1 -WorkbookPath .\myfile_dev.xlsm -VbaFiles .\myfile_src\vba\modFoo.bas
    # открыть myfile_dev.xlsm, проверить, закрыть
    # закоммитить modFoo.bas
    ```
 
 5. **Финальная сборка**: когда всё готово — `build.ps1` с версией:
    ```powershell
-   .\excel-builder\tools\build.ps1 -SourcePath .\myfile.xlsm -Version "2.0.0"
+   .\excel-builder\skills\excel-builder\tools\build.ps1 -SourcePath .\myfile.xlsm -Version "2.0.0"
    ```
 
 ## Когда использовать

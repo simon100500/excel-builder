@@ -27,7 +27,6 @@ $output = Join-Path (Split-Path -Parent $SourcePath) ("build_${Version}_${timest
 
 Write-Host "=== Build: $SourcePath -> $output ===" -ForegroundColor Cyan
 
-# 1. Export sources from original
 if (-not $SkipExport) {
     Write-Host "[1/3] Exporting sources..." -ForegroundColor Yellow
     & "$PSScriptRoot\export_excel_sources.ps1" -WorkbookPath $SourcePath -OutputRoot $srcPath
@@ -36,11 +35,9 @@ if (-not $SkipExport) {
     Write-Host "[1/3] Skipped export (--SkipExport)" -ForegroundColor Gray
 }
 
-# 2. Copy source file to versioned output
 Write-Host "[2/3] Copying -> $output ..." -ForegroundColor Yellow
 Copy-Item -LiteralPath $SourcePath -Destination $output -Force
 
-# 3. Import sources into versioned file
 if (-not $SkipImport) {
     Write-Host "[3/3] Importing sources..." -ForegroundColor Yellow
     $vbaFiles = @(Get-ChildItem -LiteralPath "$srcPath\vba" -Include *.bas, *.cls, *.frm -Recurse | ForEach-Object { $_.FullName })
@@ -57,7 +54,6 @@ if (-not $SkipImport) {
     Write-Host "[3/3] Skipped import (--SkipImport)" -ForegroundColor Gray
 }
 
-# Check for hidden processes
 Write-Host "[check] Checking hidden Excel processes..." -ForegroundColor Yellow
 & "$PSScriptRoot\check_excel_processes.ps1"
 

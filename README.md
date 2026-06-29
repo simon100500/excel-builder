@@ -19,7 +19,7 @@ cd my-project
 git submodule add https://github.com/your/excel-builder.git
 
 # или просто скопировать папку tools/
-cp -r excel-builder/tools ./
+cp -r excel-builder/skills/excel-builder/tools ./
 ```
 
 ### Как Codex skill
@@ -27,7 +27,7 @@ cp -r excel-builder/tools ./
 Репозиторий можно установить целиком как skill через `skills` CLI:
 
 ```bash
-npx skills add https://github.com/simon100500/excel-builder --skill excel-builder -a codex -g
+npx skills add https://github.com/simon100500/excel-builder --skill excel-builder -a -g
 ```
 
 После этого вызывайте в Codex: `Use $excel-builder to export, import, or build Excel sources.`
@@ -50,7 +50,7 @@ npx skills add https://github.com/simon100500/excel-builder --skill excel-builde
 ### 1. Разобрать XLSM на исходники
 
 ```powershell
-.\excel-builder\tools\export_excel_sources.ps1 -WorkbookPath .\myfile.xlsm
+.\excel-builder\skills\excel-builder\tools\export_excel_sources.ps1 -WorkbookPath .\myfile.xlsm
 ```
 
 Создастся папка `myfile_src/`:
@@ -78,7 +78,7 @@ VBA теперь в UTF-8 — diff показывает реальные изм�
 ### 4. Собрать XLSM
 
 ```powershell
-.\excel-builder\tools\build.ps1 -SourcePath .\myfile.xlsm
+.\excel-builder\skills\excel-builder\tools\build.ps1 -SourcePath .\myfile.xlsm
 ```
 
 Создаст `build_<version>_<timestamp>.xlsm` — готовый файл с обновлёнными
@@ -97,7 +97,7 @@ Copy-Item .\myfile.xlsm .\myfile_dev.xlsm
 # 2. правите vba/modFoo.bas
 
 # 3. импорт только одного модуля (секунды)
-.\excel-builder\tools\import_excel_sources.ps1 `
+.\excel-builder\skills\excel-builder\tools\import_excel_sources.ps1 `
     -WorkbookPath .\myfile_dev.xlsm `
     -VbaFiles .\myfile_src\vba\modFoo.bas
 
@@ -111,11 +111,11 @@ Copy-Item .\myfile.xlsm .\myfile_dev.xlsm
 
 | Команда | Что делает |
 |---|---|
-| `export_excel_sources.ps1 -WorkbookPath .\file.xlsm` | Разобрать XLSM в `file_src/` |
-| `build.ps1 -SourcePath .\file.xlsm` | Собрать XLSM из исходников |
-| `import_excel_sources.ps1 -WorkbookPath .\file.xlsm -VbaFiles ...` | Импорт VBA-модулей |
-| `import_excel_sources.ps1 -WorkbookPath .\file.xlsm -QueryFiles ...` | Импорт Power Query |
-| `check_excel_processes.ps1` | Проверить скрытые процессы Excel |
+| `skills/excel-builder/tools/export_excel_sources.ps1 -WorkbookPath .\file.xlsm` | Разобрать XLSM в `file_src/` |
+| `skills/excel-builder/tools/build.ps1 -SourcePath .\file.xlsm` | Собрать XLSM из исходников |
+| `skills/excel-builder/tools/import_excel_sources.ps1 -WorkbookPath .\file.xlsm -VbaFiles ...` | Импорт VBA-модулей |
+| `skills/excel-builder/tools/import_excel_sources.ps1 -WorkbookPath .\file.xlsm -QueryFiles ...` | Импорт Power Query |
+| `skills/excel-builder/tools/check_excel_processes.ps1` | Проверить скрытые процессы Excel |
 
 ---
 
@@ -140,11 +140,18 @@ Copy-Item .\myfile.xlsm .\myfile_dev.xlsm
 excel-builder/
 ├── AGENTS.md          # инструкция для opencode / Cursor / Copilot
 ├── README.md          # этот файл
-├── tools/
-│   ├── export_excel_sources.ps1   # XLSM → исходники
-│   ├── import_excel_sources.ps1   # исходники → XLSM
-│   ├── build.ps1                  # полный цикл сборки
-│   └── check_excel_processes.ps1  # уборка после COM
+├── skills/
+│   └── excel-builder/
+│       ├── SKILL.md
+│       ├── agents/
+│       │   └── openai.yaml
+│       ├── scripts/
+│       │   └── excel-builder.ps1
+│       └── tools/
+│           ├── export_excel_sources.ps1   # XLSM → исходники
+│           ├── import_excel_sources.ps1   # исходники → XLSM
+│           ├── build.ps1                  # полный цикл сборки
+│           └── check_excel_processes.ps1  # уборка после COM
 └── src/               # для разработки самого excel-builder
 ```
 
