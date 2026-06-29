@@ -1,0 +1,4 @@
+interface:
+  display_name: "Excel Builder"
+  short_description: "Build Git-friendly Excel macro workbooks"
+  default_prompt: "Use $excel-builder to export, edit, import, or build Excel VBA and Power Query sources."

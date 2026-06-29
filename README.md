@@ -22,6 +22,29 @@ git submodule add https://github.com/your/excel-builder.git
 cp -r excel-builder/tools ./
 ```
 
+### Как Codex skill
+
+Репозиторий можно установить целиком как skill:
+
+```powershell
+# вариант без копирования: junction на текущий репозиторий
+New-Item -ItemType Junction `
+  -Path "$env:USERPROFILE\.codex\skills\excel-builder" `
+  -Target "D:\Projects\excel-builder"
+
+# после этого вызывайте в Codex:
+# Use $excel-builder to export, import, or build Excel sources.
+```
+
+Внутри skill есть единая команда:
+
+```powershell
+.\scripts\excel-builder.ps1 export -WorkbookPath .\myfile.xlsm
+.\scripts\excel-builder.ps1 build -SourcePath .\myfile.xlsm -Version "2.0.0"
+.\scripts\excel-builder.ps1 import -WorkbookPath .\myfile_dev.xlsm -VbaFiles .\myfile_src\vba\modFoo.bas
+.\scripts\excel-builder.ps1 check
+```
+
 ---
 
 ## Быстрый старт
